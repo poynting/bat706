@@ -67,6 +67,10 @@ def dl(directory, file, qty, note=""):
     return {"dir": directory, "file": file, "qty": qty, "note": note}
 
 
+# the same for every option: cells, spacing and tabs don't change
+JIG_DL = dl("out", "jig_end_holder.stl", 2, "optional assembly jig: slips over the cell ends, holds the case spacing while you solder the links")
+
+
 # ---------------------------------------------------------------- 1. published design: 60 x 120 BMS
 print("60 x 120 BMS")
 base, spacer, clamp = C.make_base(), C.make_spacer_installed(), C.make_pp_clamp_installed()
@@ -76,7 +80,7 @@ main_items = assembly(C, R, base, spacer, C.make_lid_installed(), clamp, [
     item("BMS (dummy)", bms, "#2e8b57", 50, 1, "dummy"), item("balance plug", plug, "#222222", 50, 1, "dummy"),
     item("BMS screws (4x M3x5 button head)", fuse([s.union(h) for s, h in bscrews]), "#555555", 25, 1, "dummy")])
 std_dl = [dl("out", "base.stl", 1), dl("out", "spacer.stl", 1), dl("out", "lid.stl", 1), dl("out", "pp_clamp.stl", 1),
-          dl("out", "nut_plug_x6.stl", 6)]
+          dl("out", "nut_plug_x6.stl", 6), JIG_DL]
 
 # ---------------------------------------------------------------- 2. Daly 20 A, same base: new lid only
 print("Daly 20 A")
@@ -91,7 +95,7 @@ daly_items = assembly(C, R, base, spacer, main_lid, clamp, [
     item("Daly NTC lead", d_ntc, "#777777", 50, 1, "dummy")])
 daly_dl = [dl("out", "base.stl", 1), dl("out", "spacer.stl", 1), dl("out_daly", "lid_daly.stl", 1),
            dl("out", "pp_clamp.stl", 1), dl("out", "nut_plug_x6.stl", 6),
-           dl("out_daly", "daly_caps_only.stl", 1, "only the 4 caps, to glue into an already-printed lid")]
+           dl("out_daly", "daly_caps_only.stl", 1, "only the 4 caps, to glue into an already-printed lid"), JIG_DL]
 
 # ---------------------------------------------------------------- 3. Daly 20 A, low profile
 print("Daly 20 A low profile")
@@ -105,7 +109,7 @@ low_items = assembly(V, VL.R, l_base, l_spacer, VL.make_lid(), l_clamp, [
     item("Daly NTC lead", l_ntc, "#777777", 50, 1, "dummy")],
     lid_name="lid (Daly low)", base_name="base (low)", clamp_name="Powerpole clamp (C4 relief)")
 low_dl = [dl("out_daly_low", "base.stl", 1), dl("out", "spacer.stl", 1), dl("out_daly_low", "lid.stl", 1),
-          dl("out_daly_low", "pp_clamp.stl", 1), dl("out_daly_low", "nut_plug_x6.stl", 6)]
+          dl("out_daly_low", "pp_clamp.stl", 1), dl("out_daly_low", "nut_plug_x6.stl", 6), JIG_DL]
 
 size = lambda Cm: f"{Cm.OUT_W:.1f} × {Cm.OUT_L:.1f} × {Cm.H_BASE + Cm.LID_T:.1f} mm"
 variants = {

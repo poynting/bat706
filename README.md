@@ -185,6 +185,7 @@ It also reports:
   - `lid`: outer face down. The rib holes are teardrops and the zig-zag lips are 45° slopes, so both print without support.
   - `pp_clamp`: countersinks up.
   - `nut_plug_x6`: print six, on their side.
+  - `jig_end_holder` (optional assembly jig, print two): lip side down.
 - **Not done yet:** fillets on the internal joints (rib-to-lid, rib-to-ridge, spars, bosses), to spread the stress at the current 90° corners.
 
 ## BOM
@@ -198,6 +199,9 @@ In short: 12 × M3×10 countersunk (ISO 10642), 4 × M3×5 button head (ISO 7380
 1. **Check the cells.** They should be within about 0.05 V of each other; top-balance them in parallel if not.
 2. **Wire the string on the bench, not in the case.**
    - **Layout:** lay the cells out as in the layout drawing above.
+   - **Jig (optional):** push a `jig_end_holder` over each end of the four cells. It holds them at the case's exact spacing (34.5 mm pitch, 1 mm gaps), with the tabs lying in its 12 mm slot. Solder or spot-weld the links through the slot; the slot also runs between the pockets, so the holders pull straight off afterwards.
+
+     ![Cell end holder](cad/out/jig.png)
    - **Series links:** solder them flat on the tabs, about 5 s per joint with plenty of flux. Check the voltage after each one, then Kapton every joint.
    - **Main leads:** black from C1− and red from C4+, each ending in one half of an inline single Powerpole.
    - **Balance leads:** B0 = C1−, B1 = C1+/C2−, B2 = C2+/C3−, B3 = C3+/C4−, B4 = C4+.
@@ -233,6 +237,7 @@ python cad/case.py              # STL/STEP -> cad/out/
 python cad/render.py            # collision checks, previews, cross-section
 python cad/details.py           # fastener / cell-end / seam sections
 python cad/lid_drawing.py       # lid underside routing drawing (png + pdf, for markup)
+python cad/jig.py               # cell end holder (assembly jig): STL/STEP + jig.png
 python schematic/schematic.py   # schematic.svg/.png
 python schematic/layout.py      # layout.png
 python cad/variant_daly.py      # Daly option: checks, cad/out_daly/

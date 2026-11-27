@@ -5,7 +5,7 @@ import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = "https://github.com/poynting/bat706"
-STLS = ("base.stl", "spacer.stl", "lid.stl", "pp_clamp.stl", "nut_plug_x6.stl")
+STLS = ("base.stl", "spacer.stl", "lid.stl", "pp_clamp.stl", "nut_plug_x6.stl", "jig_end_holder.stl")
 
 md = open(os.path.join(HERE, "..", "BOM.md"), encoding="utf-8").read()
 body = markdown.markdown(md, extensions=["tables"])

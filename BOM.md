@@ -13,6 +13,7 @@ Print in PETG or ASA, not PLA. Every STL in [`cad/out/`](cad/out/) is already in
 | ☐ | Lid | `lid.stl` | 1 | outer face down |
 | ☐ | Powerpole clamp bar | `pp_clamp.stl` | 1 | countersinks up |
 | ☐ | Nut plug | `nut_plug_x6.stl` | 6 (one file) | on their side |
+| ☐ | Cell end holder (assembly jig, optional) | `jig_end_holder.stl` | 2 | lip side down; holds the cells at the case spacing while you solder the links |
 
 ## 2. Fasteners
 

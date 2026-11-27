@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p _site/stl
           cp viewer/index.html viewer/bom.html _site/
-          cp cad/out/base.stl cad/out/spacer.stl cad/out/lid.stl cad/out/pp_clamp.stl cad/out/nut_plug_x6.stl _site/stl/
+          cp cad/out/base.stl cad/out/spacer.stl cad/out/lid.stl cad/out/pp_clamp.stl cad/out/nut_plug_x6.stl cad/out/jig_end_holder.stl _site/stl/
           mkdir -p _site/stl/daly _site/stl/daly_low
           cp cad/out_daly/*.stl _site/stl/daly/
           cp cad/out_daly_low/*.stl _site/stl/daly_low/
