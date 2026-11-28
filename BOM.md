@@ -1,5 +1,7 @@
 # bat706 bill of materials
 
+> **⚠ Warning: soldering and welding these cells.** We bought these cells from BatteryHookup.com, who initially said they could be soldered. Soldering to the copper tabs at the end of the cells takes quite a bit of heat, and may damage the cells, including in ways that may start a fire. Since then, the BatteryHookup product pages for these cells no longer recommend soldering. We also tried spot welding, but the large heat sink of the copper tab makes spot welding quite difficult and we couldn't get reliable welds. They are recommended for laser busbar welding.
+
 The checklist for building one pack. Tick the **Have** box as you collect each item. Dimensions come from `cad/case.py`; the design is described in the [README](README.md).
 
 ## 1. Printed parts
@@ -98,3 +100,6 @@ Sections 1–5 are for the main design (60 × 120 BMS). The two Daly options cha
 | ☐ | End foam blocks, front and back | about 139 × 9 × 23 and 139 × 8 × 23 mm | 4 mm lower than the main design's |
 | — | M3×5 button head screws | **not needed** | |
 
+---
+
+**Disclaimer:** These designs are provided in the interest of openness and collaboration, but we make no claim of correctness. Following the designs in these pages is at your own risk, and we aren't responsible for the results or any issues or damage that may occur.

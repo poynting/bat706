@@ -7,7 +7,12 @@
   :root { --bg:#14181d; --panel:#1d232a; --line:#2c343d; --fg:#dde3ea; --dim:#8a96a3; --acc:#e0a040; }
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:13px/1.4 system-ui, sans-serif; }
-  #app { display:grid; grid-template-columns: 280px 1fr; height:100%; }
+  body { display:flex; flex-direction:column; }
+  #app { display:grid; grid-template-columns: 280px 1fr; flex:1; min-height:0; }
+  #warn { background:#4a2f0b; border-bottom:2px solid var(--acc); color:#f6e3c4; padding:8px 44px 8px 14px; position:relative; line-height:1.45; }
+  #warn b { color:#ffc56b; }
+  #warn button { position:absolute; right:10px; top:8px; background:none; border:1px solid #a8803f; color:#f6e3c4; border-radius:4px; cursor:pointer; padding:1px 7px; }
+  #foot { background:var(--panel); border-top:1px solid var(--line); color:var(--dim); font-size:11px; padding:5px 14px; }
   aside { background:var(--panel); border-right:1px solid var(--line); padding:14px; overflow:auto; }
   h1 { font-size:15px; margin:0 0 2px; } .sub { color:var(--dim); margin-bottom:12px; }
   .title { color:var(--acc); font-weight:600; margin:4px 0 10px; }
@@ -33,6 +38,8 @@
 </style>
 </head>
 <body>
+<div id="warn" role="alert"><b>⚠ Warning: soldering and welding these cells.</b> We bought these cells from BatteryHookup.com, who initially said they could be soldered. Soldering to the copper tabs at the end of the cells takes quite a bit of heat, and may damage the cells, including in ways that may start a fire. Since then, the BatteryHookup product pages for these cells no longer recommend soldering. We also tried spot welding, but the large heat sink of the copper tab makes spot welding quite difficult and we couldn't get reliable welds. They are recommended for laser busbar welding.
+  <button id="warnclose" title="hide for this visit">✕</button></div>
 <div id="app">
   <aside>
     <h1>bat706 battery case</h1>
@@ -76,6 +83,7 @@
   </aside>
   <div id="view"><div id="dims"></div><div id="hud">mm, Z up</div></div>
 </div>
+<div id="foot"><b>Disclaimer:</b> These designs are provided in the interest of openness and collaboration, but we make no claim of correctness. Following the designs in these pages is at your own risk, and we aren't responsible for the results or any issues or damage that may occur.</div>
 
 <script type="importmap">
 { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
@@ -253,6 +261,7 @@ document.getElementById("all").onclick = e => { e.preventDefault(); DATA[cur].ob
 document.getElementById("printed").onclick = e => { e.preventDefault(); DATA[cur].objs.forEach(o => o.mesh.visible = o.it.kind !== "dummy"); buildList(); updateDims(); };
 
 function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+document.getElementById("warnclose").onclick = () => { document.getElementById("warn").remove(); resize(); };
 addEventListener("resize", () => { resize(); if (controls.handleResize) controls.handleResize(); }); resize();
 const vt = document.getElementById("vtabs");
 for (const v of Object.keys(DATA)) {
