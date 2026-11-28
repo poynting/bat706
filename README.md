@@ -2,6 +2,8 @@
 
 > [!WARNING]
 > **Warning: soldering and welding these cells.** We bought these cells from BatteryHookup.com, who initially said they could be soldered. Soldering to the copper tabs at the end of the cells takes quite a bit of heat, and may damage the cells, including in ways that may start a fire. Since then, the BatteryHookup product pages for these cells no longer recommend soldering. We also tried spot welding, but the large heat sink of the copper tab makes spot welding quite difficult and we couldn't get reliable welds. They are recommended for laser busbar welding.
+>
+> **Exposed metal at the cell ends.** The cells we purchased are wrapped, but there is still an exposed conductive part next to each tab at the ends, which sits at about 0.6 V difference from the tabs. Take caution around these areas: they should be insulated from your battery wires, tabs, etc.
 
 A portable 13.x V supply for an Icom IC-706MKII:
 - **Cells:** 4 × 3.2 V 15 Ah LiFePO4 laser-welded cylindrical cells in 4S (Ø33.5 × 136.25 mm, with 20 × 8 × 2 mm copper solder tabs).
@@ -205,7 +207,7 @@ In short: 12 × M3×10 countersunk (ISO 10642), 4 × M3×5 button head (ISO 7380
    - **Jig (optional):** push a `jig_end_holder` over each end of the four cells. It holds them at the case's exact spacing (34.5 mm pitch, 1 mm gaps), with the tabs lying in its 12 mm slot. Solder or spot-weld the links through the slot; the slot also runs between the pockets, so the holders pull straight off afterwards.
 
      ![Cell end holder](cad/out/jig.png)
-   - **Series links:** read the [warning](#bat706-4s-lifepo4-battery-pack-for-the-icom-ic-706mkii) at the top first. If you do solder, solder them flat on the tabs, about 5 s per joint with plenty of flux. Check the voltage after each one, then Kapton every joint.
+   - **Series links:** read the [warning](#bat706-4s-lifepo4-battery-pack-for-the-icom-ic-706mkii) at the top first. If you do solder, solder them flat on the tabs, about 5 s per joint with plenty of flux. Check the voltage after each one, then Kapton every joint, and cover the exposed conductive part next to each tab (see the warning at the top).
    - **Main leads:** black from C1− and red from C4+, each ending in one half of an inline single Powerpole.
    - **Balance leads:** B0 = C1−, B1 = C1+/C2−, B2 = C2+/C3−, B3 = C3+/C4−, B4 = C4+.
 3. **Prepare the printed parts:**
@@ -255,7 +257,7 @@ All dimensions live in `cad/case.py`. The variants build on it: `case.load_varia
 
 - **Charging:** CC/CV at 14.2–14.6 V, ideally ≤ 7.5 A (0.5 C).
 - **Load:** the IC-706MKII draws about 20 A at 100 W TX. The 12 AWG wiring, 30 A fuse and 30 A BMS all cover that.
-- **Cell cans:** if a cell's can is tied to a terminal (measure can-to-tab), keep its shrink-wrap intact. The cells sit 1 mm apart.
+- **Cell cans:** our cells are wrapped, but each end has an exposed conductive part next to the tab, about 0.6 V from it. Insulate it (Kapton) from the tabs, links and wires, and keep the shrink-wrap intact. The cells sit 1 mm apart.
 
 ## Disclaimer
 

@@ -1,6 +1,8 @@
 # bat706 bill of materials
 
 > **⚠ Warning: soldering and welding these cells.** We bought these cells from BatteryHookup.com, who initially said they could be soldered. Soldering to the copper tabs at the end of the cells takes quite a bit of heat, and may damage the cells, including in ways that may start a fire. Since then, the BatteryHookup product pages for these cells no longer recommend soldering. We also tried spot welding, but the large heat sink of the copper tab makes spot welding quite difficult and we couldn't get reliable welds. They are recommended for laser busbar welding.
+>
+> **Exposed metal at the cell ends.** The cells we purchased are wrapped, but there is still an exposed conductive part next to each tab at the ends, which sits at about 0.6 V difference from the tabs. Take caution around these areas: they should be insulated from your battery wires, tabs, etc.
 
 The checklist for building one pack. Tick the **Have** box as you collect each item. Dimensions come from `cad/case.py`; the design is described in the [README](README.md).
 
@@ -48,7 +50,7 @@ Use plain full-height nuts: the slots are 5.7 × 2.6 mm, so nylon-insert lock nu
 | ☐ | Closed-cell foam block, front | about 139 × 9 × 27 mm | front end above the wiring |
 | ☐ | Closed-cell foam block, back | about 139 × 8 × 27 mm | back end above the wiring |
 | ☐ | Glue (CA or epoxy) | a little | 6 nut plugs |
-| ☐ | Kapton tape | 1 roll | over every solder joint |
+| ☐ | Kapton tape | 1 roll | over every solder joint, and over the exposed conductive part next to each cell tab |
 
 Cut the end blocks 2–3 mm oversize lengthwise, and slit them where leads rise.
 
